@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حلويات المناسبات | Noura Sweet</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Tajawal:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body class="light-mode">
+
+    <header class="main-header">...</header>
+    <div id="mobile-menu" class="mobile-menu">...</div>
+
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;">
+        <button id="musicToggle" class="btn primary-btn" title="تشغيل/إيقاف الموسيقى"
+            style="border-radius: 50%; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <main class="content-wrapper">
+        <h1 class="section-title">حلويات المناسبات الخاصة 🎂</h1>
+        <p class="subtitle" style="text-align: center; color: var(--clr-text-light); margin-bottom: 30px;">اكتشف
+            مجموعتنا المختارة بعناية لأعياد الميلاد، حفلات الزفاف، والاحتفالات الخاصة.</p>
+
+        <section class="filter-bar"
+            style="text-align: center; margin-bottom: 40px; background-color: var(--clr-accent); padding: 15px; border-radius: 10px;">
+            <button class="btn primary-btn" style="margin: 5px;">أعياد ميلاد</button>
+            <button class="btn secondary-btn" style="margin: 5px;">تخرج</button>
+            <button class="btn secondary-btn" style="margin: 5px;">زفاف وخطوبة</button>
+            <button class="btn secondary-btn" style="margin: 5px;">تهنئة بمولود</button>
+        </section>
+
+        <section class="products-section">
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img data-src="https://via.placeholder.com/400x350/f8e4e7/46605e?text=Birthday+Cake+Set"
+                            alt="Birthday Cake Set" class="product-img lazy-load">
+                        <div class="ingredients-overlay">
+                            <h4>مناسبات</h4>
+                            <ul>
+                                <li>عيد ميلاد <i class="fas fa-gift"></i></li>
+                                <li>حفلات <i class="fas fa-champagne-glasses"></i></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">مجموعة حفلة ميلاد كاملة</h3>
+                        <div class="price-details"><span class="current-price">350 SAR</span></div>
+                        <p class="stock-status in-stock">متوفر للطلب المسبق</p>
+                        <button class="btn add-to-cart-btn primary-btn"><i class="fas fa-cart-plus"></i> اطلب
+                            الآن</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-container">
+                        <img data-src="https://via.placeholder.com/400x350/a1d9c7/46605e?text=Wedding+Macarons"
+                            alt="Wedding Macarons" class="product-img lazy-load">
+                        <div class="ingredients-overlay">
+                            <h4>مناسبات</h4>
+                            <ul>
+                                <li>زفاف <i class="fas fa-ring"></i></li>
+                                <li>خطوبة <i class="fas fa-heart"></i></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">ماكارون الزفاف الباستيلي</h3>
+                        <div class="price-details"><span class="current-price">180 SAR</span></div>
+                        <p class="stock-status in-stock">متوفر</p>
+                        <button class="btn add-to-cart-btn primary-btn"><i class="fas fa-cart-plus"></i> اطلب
+                            الآن</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <audio id="backgroundMusic" loop>
+        <source
+            src="audio/FREE%20Acoustic%20Joji%20x%20Ukulele%20Dominic%20Fike%20Type%20Beat%20_%20_Friday_%20kid%20laroi%20pop%20guitar.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/custom-cake.js"></script>
+    <script src="../js/recipes.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

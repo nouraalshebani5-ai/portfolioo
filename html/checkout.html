@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الدفع - Noura Sweet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Tajawal:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="light-mode">
+
+    <!-- Header injected by ../js/components.js -->
+
+    <!-- Offcanvas injected by ../js/components.js -->
+
+    <main class="main-content container py-5">
+        <h1 class="text-center product-title mb-5" data-i18n="checkout_heading">تأكيد الطلب والدفع</h1>
+
+        <div class="row g-5">
+            <div class="col-md-5 col-lg-4 order-md-last">
+                <div class="summary-box">
+                    <h4 class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted" data-i18n="checkout_summary_title">ملخص طلبك</span>
+                        <span class="badge custom-btn-primary rounded-pill" id="totalItemsCount">0</span>
+                    </h4>
+                    <ul class="list-group mb-3" id="summaryItems">
+                    </ul>
+
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span data-i18n="subtotal">المجموع الفرعي</span>
+                            <span id="summarySubtotal">0.00 د.ل.</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span data-i18n="delivery_fee">رسوم التوصيل</span>
+                            <span id="summaryDelivery">5.00 د.ل.</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between fw-bold fs-5">
+                            <span data-i18n="grand_total">الإجمالي الكلي</span>
+                            <span id="summaryGrandTotal" style="color: var(--color-secondary);">0.00 د.ل.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-7 col-lg-8">
+                <h4 class="mb-3 fw-bold" data-i18n="delivery_info_title">بيانات التوصيل</h4>
+                <form class="needs-validation" id="checkout-form" novalidate>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="firstName" class="form-label" data-i18n="first_name">الاسم الأول</label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" required>
+                            <div class="invalid-feedback" data-i18n="required_field">مطلوب.</div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="lastName" class="form-label" data-i18n="last_name">اسم العائلة</label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" required>
+                            <div class="invalid-feedback" data-i18n="required_field">مطلوب.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="phone" class="form-label" data-i18n="phone_number">رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="091xxxxxxx"
+                                required>
+                            <div class="invalid-feedback" data-i18n="required_field">مطلوب.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="address" class="form-label" data-i18n="detailed_address">العنوان المفصل</label>
+                            <input type="text" class="form-control" id="address" name="address"
+                                placeholder="اسم الشارع، الحي، المدينة" required>
+                            <div class="invalid-feedback" data-i18n="required_field">مطلوب.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="notes" class="form-label"><span data-i18n="extra_notes">ملاحظات إضافية</span>
+                                <span class="text-muted" data-i18n="optional">(اختياري)</span></label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h4 class="mb-3 fw-bold" data-i18n="payment_method_title">طريقة الدفع</h4>
+                    <div class="my-3">
+                        <div class="form-check">
+                            <input id="cash" name="paymentMethod" type="radio" class="form-check-input" value="cash"
+                                checked required>
+                            <label class="form-check-label" for="cash" data-i18n="cash_on_delivery">الدفع عند
+                                الاستلام</label>
+                        </div>
+                        <div class="form-check mt-2">
+                            <input id="card" name="paymentMethod" type="radio" class="form-check-input" value="card"
+                                required>
+                            <label class="form-check-label" for="card" data-i18n="payment_card">الدفع بالبطاقة</label>
+                        </div>
+                    </div>
+
+                    <div id="cardPaymentSection" class="mt-4" style="display: none;">
+                        <div class="payment-card-preview" id="paymentCardPreview">
+                            <div class="payment-card-inner" id="paymentCardInner">
+                                <div class="payment-card-front">
+                                    <div class="payment-card-chip"></div>
+                                    <div class="payment-card-number" id="cardPreviewNumber">XXXX XXXX XXXX XXXX</div>
+                                    <div class="payment-card-row">
+                                        <div class="payment-card-exp">
+                                            <div class="payment-card-label" data-i18n="valid_thru">VALID THRU</div>
+                                            <div class="payment-card-exp-value" id="cardPreviewExpiry">MM/YY</div>
+                                        </div>
+                                        <div class="payment-card-brand" id="cardPreviewBrand"> </div>
+                                    </div>
+                                    <div class="payment-card-holder" id="cardPreviewHolder"
+                                        data-i18n="card_holder_preview_placeholder">CARD HOLDER</div>
+                                </div>
+                                <div class="payment-card-back">
+                                    <div class="payment-card-strip"></div>
+                                    <div class="payment-card-cvv-row">
+                                        <div class="payment-card-cvv-box">
+                                            <div class="payment-card-cvv" id="cardPreviewCvv"
+                                                data-i18n="cvv_preview_placeholder">•••</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-12">
+                                <label for="cardNumber" class="form-label" data-i18n="card_number">رقم البطاقة</label>
+                                <input type="text" class="form-control" id="cardNumber" name="cardNumber"
+                                    inputmode="numeric" autocomplete="cc-number"
+                                    data-i18n-placeholder="card_number_placeholder" placeholder="XXXX XXXX XXXX XXXX">
+                                <div class="invalid-feedback" data-i18n="required_field">مطلوب.</div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="cardExpiry" class="form-label" data-i18n="expiry_date">تاريخ
+                                    الانتهاء</label>
+                                <input type="text" class="form-control" id="cardExpiry" name="cardExpiry"
+                                    inputmode="numeric" autocomplete="cc-exp" data-i18n-placeholder="expiry_placeholder"
+                                    placeholder="MM/YY">
+                                <div class="invalid-feedback" data-i18n="required_field">مطلوب.</div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label for="cardCvv" class="form-label" data-i18n="cvv">CVV</label>
+                                <input type="text" class="form-control" id="cardCvv" name="cardCvv" inputmode="numeric"
+                                    autocomplete="cc-csc" data-i18n-placeholder="cvv_placeholder" placeholder="CVV">
+                                <div class="invalid-feedback" data-i18n="required_field">مطلوب.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="cardHolder" class="form-label" data-i18n="card_holder">اسم حامل
+                                    البطاقة</label>
+                                <input type="text" class="form-control" id="cardHolder" name="cardHolder"
+                                    autocomplete="cc-name" data-i18n-placeholder="card_holder_placeholder"
+                                    placeholder="CARD HOLDER">
+                                <div class="invalid-feedback" data-i18n="required_field">مطلوب.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <button class="w-100 btn custom-btn-primary btn-lg" type="submit"
+                        data-i18n="confirm_send_order">تأكيد وإرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <audio id="backgroundMusic" loop>
+        <source
+            src="../audio/FREE%20Acoustic%20Joji%20x%20Ukulele%20Dominic%20Fike%20Type%20Beat%20_%20_Friday_%20kid%20laroi%20pop%20guitar.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/custom-cake.js"></script>
+    <script src="../js/recipes.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // --------------------------------- منطق صفحة الدفع (يجب وضعه ضمن script.js ولكن لسهولة المراجعة وضع هنا) ---------------------------------
+
+        const checkoutCart = JSON.parse(localStorage.getItem('nouraSweetCart')) || [];
+
+        function renderSummary() {
+            const summaryItems = document.getElementById('summaryItems');
+            const totalItemsCount = document.getElementById('totalItemsCount');
+            const deliveryFee = (typeof getShippingCost === 'function') ? getShippingCost() : 5.00;
+            const PROMO_THRESHOLD = 300;
+            const FREE_ITEM_NAME = (typeof translations !== 'undefined' && translations[currentLang]) ? translations[currentLang].free_gift_name : 'كنافة بالجبنة (هدية)';
+
+            let subtotal = 0;
+            let totalItems = 0;
+            let htmlContent = '';
+
+            if (checkoutCart.length === 0) {
+                const emptyText = (typeof translations !== 'undefined' && translations[currentLang]) ? translations[currentLang].no_items_to_checkout : 'لا توجد منتجات لإتمام عملية الدفع.';
+                document.querySelector('.main-content').innerHTML = `<div class="alert alert-warning text-center">${emptyText}</div>`;
+                return;
+            }
+
+            checkoutCart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                totalItems += item.quantity;
+
+                const details = item.customDetails ? `(${item.customDetails})` : '';
+
+                htmlContent += `
+                    <li class="list-group-item d-flex justify-content-between lh-sm">
+                        <div>
+                            <h6 class="my-0">${item.name} <small class="text-muted">x${item.quantity}</small></h6>
+                            <small class="text-muted">${details}</small>
+                        </div>
+                        <span class="text-muted">${itemTotal.toFixed(2)} د.ل.</span>
+                    </li>
+                `;
+            });
+
+            // 1. تطبيق الهدية المجانية
+            if (subtotal >= PROMO_THRESHOLD) {
+                const offerText = (typeof translations !== 'undefined' && translations[currentLang]) ? translations[currentLang].free_offer : 'عرض مجاني!';
+                htmlContent += `
+                    <li class="list-group-item d-flex justify-content-between lh-sm alert-success">
+                        <div>
+                            <h6 class="my-0">${FREE_ITEM_NAME}</h6>
+                            <small class="text-muted">${offerText}</small>
+                        </div>
+                        <span class="text-muted">0.00 د.ل.</span>
+                    </li>
+                `;
+            }
+
+            // 2. تحديث الإجماليات النهائية
+            const grandTotal = subtotal + deliveryFee;
+
+            summaryItems.innerHTML = htmlContent;
+            totalItemsCount.textContent = totalItems;
+            document.getElementById('summarySubtotal').textContent = subtotal.toFixed(2) + ' د.ل.';
+            document.getElementById('summaryDelivery').textContent = deliveryFee.toFixed(2) + ' د.ل.';
+            document.getElementById('summaryGrandTotal').textContent = grandTotal.toFixed(2) + ' د.ل.';
+        }
+
+        // عند إرسال النموذج
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = e.target;
+
+            const cardSelected = document.getElementById('card') && document.getElementById('card').checked;
+            if (cardSelected && typeof window.__checkoutValidateCardFields === 'function') {
+                window.__checkoutValidateCardFields();
+            }
+
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+
+            // جمع البيانات (فقط للعرض في صفحة الشكر، لن يتم إرسالها لسيرفر)
+            const formData = new FormData(form);
+            const customerData = Object.fromEntries(formData.entries());
+
+            if (customerData.paymentMethod === 'card') {
+                const last4 = digitsOnly(customerData.cardNumber).slice(-4);
+                customerData.cardNumberMasked = last4 ? `**** **** **** ${last4}` : '**** **** **** ****';
+                delete customerData.cardNumber;
+                delete customerData.cardCvv;
+            }
+
+            // تخزين الطلب في LocalStorage لرؤيته في صفحة الشكر (لغرض العرض)
+            const finalOrder = {
+                customer: customerData,
+                items: checkoutCart,
+                total: parseFloat(document.getElementById('summaryGrandTotal').textContent), // يتم جلب الإجمالي المحسوب
+                orderId: `NTS-${Date.now().toString().slice(-6)}`
+            };
+
+            localStorage.setItem('lastOrder', JSON.stringify(finalOrder));
+
+            // مسح السلة
+            localStorage.removeItem('nouraSweetCart');
+
+            // التوجيه لصفحة الشكر
+            window.location.href = 'thankyou.html';
+        });
+
+        function detectCardBrand(digits) {
+            if (!digits) return '';
+            if (digits[0] === '4') return 'VISA';
+            if (digits[0] === '5') return 'MASTERCARD';
+            return '';
+        }
+
+        function digitsOnly(value) {
+            return String(value || '').replace(/\D+/g, '');
+        }
+
+        function formatCardNumberInput(digits) {
+            const groups = [];
+            for (let i = 0; i < digits.length; i += 4) {
+                groups.push(digits.slice(i, i + 4));
+            }
+            return groups.join(' ').trim();
+        }
+
+        function formatCardPreviewNumber(digits) {
+            const clean = digitsOnly(digits);
+            const padded = (clean + 'XXXXXXXXXXXXXXXX').slice(0, 16);
+            const first = padded.slice(0, 4);
+            const last = padded.slice(12, 16);
+            const hasSome = clean.length > 0;
+            if (!hasSome) return 'XXXX XXXX XXXX XXXX';
+            if (clean.length <= 4) {
+                const part = (clean + 'XXXX').slice(0, 4);
+                return `${part} XXXX XXXX XXXX`;
+            }
+            if (clean.length <= 12) {
+                return `${first} **** **** XXXX`;
+            }
+            return `${first} **** **** ${last}`;
+        }
+
+        function normalizeExpiryInput(value) {
+            const d = digitsOnly(value).slice(0, 4);
+            if (d.length <= 2) return d;
+            return d.slice(0, 2) + '/' + d.slice(2);
+        }
+
+        function isValidExpiry(mmYY) {
+            const v = String(mmYY || '');
+            if (!/^\d{2}\/\d{2}$/.test(v)) return false;
+            const mm = Number(v.slice(0, 2));
+            const yy = Number(v.slice(3, 5));
+            if (!mm || mm < 1 || mm > 12) return false;
+            const now = new Date();
+            const currentYY = Number(String(now.getFullYear()).slice(-2));
+            const currentMM = now.getMonth() + 1;
+            if (yy < currentYY) return false;
+            if (yy === currentYY && mm < currentMM) return false;
+            return true;
+        }
+
+        function setupCardPaymentUI() {
+            const cardRadio = document.getElementById('card');
+            const cashRadio = document.getElementById('cash');
+            const section = document.getElementById('cardPaymentSection');
+
+            const cardNumber = document.getElementById('cardNumber');
+            const cardExpiry = document.getElementById('cardExpiry');
+            const cardCvv = document.getElementById('cardCvv');
+            const cardHolder = document.getElementById('cardHolder');
+            const submitBtn = document.querySelector('#checkout-form button[type="submit"]');
+
+            const previewNumber = document.getElementById('cardPreviewNumber');
+            const previewExpiry = document.getElementById('cardPreviewExpiry');
+            const previewHolder = document.getElementById('cardPreviewHolder');
+            const previewBrand = document.getElementById('cardPreviewBrand');
+            const previewCvv = document.getElementById('cardPreviewCvv');
+            const cardInner = document.getElementById('paymentCardInner');
+
+            if (!cardRadio || !cashRadio || !section || !cardNumber || !cardExpiry || !cardCvv || !cardHolder) return;
+
+            function setCardRequired(isRequired) {
+                cardNumber.required = isRequired;
+                cardExpiry.required = isRequired;
+                cardCvv.required = isRequired;
+                cardHolder.required = isRequired;
+            }
+
+            function updateSubmitLabel() {
+                if (!submitBtn) return;
+                const isCard = cardRadio.checked;
+                const key = isCard ? 'pay_now' : 'confirm_send_order';
+                if (typeof translations !== 'undefined' && translations[currentLang] && translations[currentLang][key]) {
+                    submitBtn.textContent = translations[currentLang][key];
+                }
+            }
+
+            function toggleSection() {
+                const isCard = cardRadio.checked;
+                section.style.display = isCard ? '' : 'none';
+                setCardRequired(isCard);
+                updateSubmitLabel();
+            }
+
+            function updatePreview() {
+                const digits = digitsOnly(cardNumber.value).slice(0, 16);
+                const formatted = formatCardNumberInput(digits);
+                if (cardNumber.value !== formatted) cardNumber.value = formatted;
+                previewNumber.textContent = formatCardPreviewNumber(digits);
+
+                const exp = normalizeExpiryInput(cardExpiry.value);
+                if (cardExpiry.value !== exp) cardExpiry.value = exp;
+                previewExpiry.textContent = exp && exp.length === 5 ? exp : 'MM/YY';
+
+                const holder = String(cardHolder.value || '').trim();
+                const holderPlaceholder = (typeof translations !== 'undefined' && translations[currentLang] && translations[currentLang].card_holder_preview_placeholder)
+                    ? translations[currentLang].card_holder_preview_placeholder
+                    : 'CARD HOLDER';
+                previewHolder.textContent = holder ? holder.toUpperCase() : holderPlaceholder;
+
+                const brand = detectCardBrand(digits);
+                previewBrand.textContent = brand;
+
+                const cvvDigits = digitsOnly(cardCvv.value).slice(0, 4);
+                if (cardCvv.value !== cvvDigits) cardCvv.value = cvvDigits;
+                const cvvPlaceholder = (typeof translations !== 'undefined' && translations[currentLang] && translations[currentLang].cvv_preview_placeholder)
+                    ? translations[currentLang].cvv_preview_placeholder
+                    : '•••';
+                previewCvv.textContent = cvvDigits ? cvvDigits : cvvPlaceholder;
+            }
+
+            function validateCardFields() {
+                if (!cardRadio.checked) {
+                    cardNumber.setCustomValidity('');
+                    cardExpiry.setCustomValidity('');
+                    cardCvv.setCustomValidity('');
+                    cardHolder.setCustomValidity('');
+                    return true;
+                }
+
+                const numDigits = digitsOnly(cardNumber.value);
+                if (numDigits.length !== 16) cardNumber.setCustomValidity('Invalid');
+                else cardNumber.setCustomValidity('');
+
+                if (!isValidExpiry(cardExpiry.value)) cardExpiry.setCustomValidity('Invalid');
+                else cardExpiry.setCustomValidity('');
+
+                const cvvDigits = digitsOnly(cardCvv.value);
+                if (cvvDigits.length < 3 || cvvDigits.length > 4) cardCvv.setCustomValidity('Invalid');
+                else cardCvv.setCustomValidity('');
+
+                const holder = String(cardHolder.value || '').trim();
+                if (!holder) cardHolder.setCustomValidity('Invalid');
+                else cardHolder.setCustomValidity('');
+
+                return !(cardNumber.validationMessage || cardExpiry.validationMessage || cardCvv.validationMessage || cardHolder.validationMessage);
+            }
+
+            cardRadio.addEventListener('change', toggleSection);
+            cashRadio.addEventListener('change', toggleSection);
+
+            cardNumber.addEventListener('input', () => { updatePreview(); validateCardFields(); });
+            cardExpiry.addEventListener('input', () => { updatePreview(); validateCardFields(); });
+            cardHolder.addEventListener('input', () => { updatePreview(); validateCardFields(); });
+            cardCvv.addEventListener('input', () => { updatePreview(); validateCardFields(); });
+
+            window.__checkoutValidateCardFields = validateCardFields;
+
+            cardCvv.addEventListener('focus', () => { if (cardInner) cardInner.classList.add('is-flipped'); });
+            cardCvv.addEventListener('blur', () => { if (cardInner) cardInner.classList.remove('is-flipped'); });
+
+            const langToggle = document.getElementById('langToggle');
+            if (langToggle) langToggle.addEventListener('click', () => setTimeout(() => { updateSubmitLabel(); updatePreview(); }, 0));
+            const langToggleMobile = document.getElementById('langToggleMobile');
+            if (langToggleMobile) langToggleMobile.addEventListener('click', () => setTimeout(() => { updateSubmitLabel(); updatePreview(); }, 0));
+
+            if (typeof window.refreshProductsUI === 'function') {
+                const original = window.refreshProductsUI;
+                window.refreshProductsUI = function () {
+                    original();
+                    updateSubmitLabel();
+                };
+            }
+
+            toggleSection();
+            updatePreview();
+        }
+
+        renderSummary();
+        setupCardPaymentUI();
+    </script>
+</body>
+
+</html>

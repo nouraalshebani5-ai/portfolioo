@@ -1,0 +1,761 @@
+/* ========================================================= 
+   ملف: style.css (النمط العضوي المتموج، الألوان الزيتونية الباستيل، وتأثير Hover Card Lift and Reveal)
+   ========================================================= */
+
+/* --- 0. Variables and Global Reset (الألوان الجديدة: الزيتوني الباستيل والبيج) --- */
+:root {
+    /* Light Mode Palette (Default) - ألوان الباستيل الزيتونية الهادئة */
+    --color-primary: #C5D8A4;
+    /* أخضر زيتوني باستيل فاتح (لون الشعار والنص البارز) */
+    --color-secondary: #FFB3C6;
+    /* وردي باستيل ناعم (للتأكيد والأزرار) */
+    --color-text: #4A4E4E;
+    /* لون النص الأساسي (رمادي داكن مائل للأخضر) */
+    --color-light-bg: #FFFFFF;
+    /* خلفية العناصر الفاتحة */
+    --color-hero-bg: #F9F7F0;
+    /* بيج/أوف وايت ناعم جداً (لخلفية الهيرو والموجات) */
+    --color-section-bg: #EAE3D9;
+    /* بيج رملي ناعم للمقاطع */
+    --color-card-bg: #FFFFFF;
+    /* خلفية البطاقات */
+    --color-button-hover: #ADD58B;
+    /* لون عند Hover على البرايمري (أغمق قليلاً) */
+    --close-button-filter: none;
+    --wave-color: #F9F7F0;
+    /* لون الموجة (نفس خلفية الهيرو) */
+}
+
+/* Dark Mode Overrides */
+.dark-mode {
+    --color-primary: #85A070;
+    /* أخضر داكن بارد */
+    --color-secondary: #FFB3C6;
+    /* وردي باستيل */
+    --color-text: #F5F5F5;
+    --color-light-bg: #2C3539;
+    /* أزرق/رمادي داكن */
+    --color-hero-bg: #3A454B;
+    /* خلفية هيرو داكنة */
+    --color-section-bg: #4A555B;
+    /* خلفية مقطع داكنة */
+    --color-card-bg: #3A454B;
+    --color-button-hover: #708A5E;
+    --close-button-filter: invert(1);
+    --wave-color: #4A555B;
+    /* لون الموجة في الوضع الليلي */
+}
+
+/* Global Typography */
+body {
+    font-family: 'Tajawal', 'Arial', sans-serif;
+    background-color: var(--color-light-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dancing-font {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 2.5rem !important;
+    color: var(--color-primary) !important;
+    transition: color 0.3s;
+}
+
+/* Custom Buttons */
+.custom-btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-light-bg);
+    transition: background-color 0.3s, transform 0.2s, border-color 0.3s;
+}
+
+.custom-btn-primary:hover {
+    background-color: var(--color-button-hover);
+    border-color: var(--color-button-hover);
+    color: var(--color-light-bg);
+    transform: translateY(-2px);
+}
+
+.custom-btn-secondary {
+    background-color: var(--color-section-bg);
+    border-color: var(--color-section-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.custom-btn-secondary:hover {
+    background-color: var(--color-hero-bg);
+    border-color: var(--color-hero-bg);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+
+/* --- 1. Organic Wavy Shapes --- */
+.wave-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: -1px;
+}
+
+.wave-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fill-wave {
+    fill: var(--wave-color);
+    transition: fill 0.3s;
+}
+
+/* --- 2. Header & Navigation (Fixed Header) --- */
+.custom-header {
+    background-color: var(--color-light-bg);
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* تعديل: ربط الشعار بصفحة من نحن (about.html) */
+.custom-header a.navbar-brand {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.custom-header a.nav-link {
+    color: var(--color-text);
+    margin: 0 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.custom-header a.nav-link:hover,
+.custom-header a.nav-link.active {
+    color: var(--color-light-bg);
+    background-color: var(--color-primary);
+}
+
+.cart-icon-container {
+    position: relative;
+    color: var(--color-text);
+}
+
+.cart-icon-container .badge {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    font-size: 0.75rem;
+    padding: 5px 8px;
+    background-color: var(--color-secondary) !important;
+    color: var(--color-light-bg);
+}
+
+
+/* --- 3. Hero Section (إعادة السلايدر لعرض كبير) --- */
+.bg-hero-custom {
+    background-color: var(--color-hero-bg);
+    transition: background-color 0.3s;
+    padding-top: 50px;
+}
+
+.hero-slider-img {
+    width: 100%;
+    height: 450px;
+    /* ارتفاع موحد لصور السلايدر */
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.hero-slide-caption {
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--color-light-bg);
+    border-radius: 10px;
+    padding: 10px 20px;
+}
+
+.carousel-indicators [data-bs-target] {
+    background-color: var(--color-primary);
+}
+
+
+/* --- 4. Offers Section (تعديل: استخدام cover لملء البوكس) --- */
+/* --- 4. Offers Section (Enhanced) --- */
+.offer-box-custom {
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease-out;
+    height: 100%;
+}
+
+.offer-hover-animation:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.offer-img {
+    width: 100%;
+    height: 380px;
+    /* Adjusted height for 3-column layout */
+    object-fit: cover;
+    background-color: var(--color-section-bg);
+    transition: transform 0.6s ease;
+    /* Smooth zoom transition */
+}
+
+/* Zoom effect on hover */
+.offer-box-custom:hover .offer-img {
+    transform: scale(1.08);
+}
+
+/* إخفاء وتمرير الأوفرلاي عند Hover */
+.offer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    /* Darker overlay for text contrast */
+    color: #fff;
+    /* Always white text on overlay */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    opacity: 0;
+    backdrop-filter: blur(3px);
+    /* Blur effect */
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+.offer-box-custom:hover .offer-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dark-mode .offer-overlay {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+
+/* --- 5. Product Grid & Cards (Lift and Reveal & Flavor Slider) --- */
+
+.bg-section-custom {
+    background-color: var(--color-section-bg);
+    padding: 60px 0;
+    transition: background-color 0.3s;
+}
+
+.products-toolbar {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.dark-mode .products-toolbar {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.products-toolbar .form-control,
+.products-toolbar .form-select {
+    background-color: var(--color-light-bg);
+    color: var(--color-text);
+    border-color: rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+}
+
+.dark-mode .products-toolbar .form-control,
+.dark-mode .products-toolbar .form-select {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.products-promo-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.promo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: linear-gradient(135deg, rgba(197, 216, 164, 0.45), rgba(255, 179, 198, 0.25));
+}
+
+.dark-mode .promo-pill {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.promo-pill .promo-pill-icon {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.7);
+    color: var(--color-text);
+}
+
+.dark-mode .promo-pill .promo-pill-icon {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: var(--color-light-bg);
+}
+
+.product-card {
+    background-color: var(--color-card-bg);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+/* تأثير الرفع (Lift Effect) */
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.product-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 6;
+}
+
+.product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-light-bg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-badge-discount {
+    background: linear-gradient(135deg, #FF5C8A, var(--color-secondary));
+}
+
+.product-badge-free {
+    background: linear-gradient(135deg, var(--color-primary), #7FC8A9);
+}
+
+.product-hover-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 62%;
+    height: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateX(-104%);
+    opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s;
+    z-index: 5;
+}
+
+.dark-mode .product-hover-panel {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.product-card:hover .product-hover-panel {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.product-hover-panel .product-hover-title {
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.product-hover-panel .product-hover-desc {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    opacity: 0.9;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-hover-panel .product-hover-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-card .card-body {
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.product-card:hover .card-body {
+    opacity: 0.08;
+    transform: translateY(6px);
+}
+
+/* حاوية صور النكهات (التي سيتم تبديلها عند Hover) */
+.flavor-slider-container {
+    height: 300px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-flavor-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.product-flavor-image.active-flavor-image {
+    opacity: 1;
+}
+
+/* نمط المحتوى المخفي (زر السلة والكمية) - Reveal Effect */
+.product-actions-hidden {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 5;
+}
+
+.dark-mode .product-actions-hidden {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+/* إظهار المحتوى عند الـ Hover (Reveal Effect) */
+.product-card:hover .product-actions-hidden {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* تعديل موقع التفاصيل الأساسية لترك مكان للـ reveal */
+.product-card .card-body {
+    padding-bottom: 90px;
+}
+
+/* زر السلة داخل البطاقة */
+.quick-add-to-cart {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.quick-qty-input {
+    background-color: var(--color-section-bg) !important;
+    border-color: var(--color-secondary) !important;
+    color: var(--color-text) !important;
+}
+
+
+/* --- 6. Modal & Cart Styles --- */
+#productDetailModal .modal-content {
+    border-radius: 25px;
+}
+
+.thumbnail-selector .thumbnail-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.thumbnail-selector .thumbnail-img.active {
+    border-color: var(--color-primary);
+}
+
+.cart-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-qty-input {
+    background-color: var(--color-light-bg) !important;
+    border-color: var(--color-section-bg) !important;
+    color: var(--color-text) !important;
+}
+
+/* نمط العناصر في صفحة السلة */
+.cart-item-card {
+    border-radius: 15px;
+    background-color: var(--color-light-bg);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item-card:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cart-summary-box {
+    border: 1px dashed var(--color-primary);
+    border-radius: 15px;
+    padding: 20px;
+    background-color: var(--color-hero-bg);
+}
+
+.summary-box {
+    border: 1px dashed var(--color-primary);
+    border-radius: 15px;
+    padding: 20px;
+    background-color: var(--color-hero-bg);
+}
+
+.payment-card-preview {
+    width: 100%;
+    max-width: 520px;
+    height: 220px;
+    margin: 0 auto;
+    perspective: 1100px;
+}
+
+.payment-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.payment-card-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.payment-card-front,
+.payment-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: rgba(255, 255, 255, 0.92);
+    background: linear-gradient(135deg, #5b6672, #39414a);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.dark-mode .payment-card-front,
+.dark-mode .payment-card-back {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.payment-card-back {
+    transform: rotateY(180deg);
+}
+
+.payment-card-chip {
+    width: 58px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e7e3d4, #c8c2a8);
+    opacity: 0.95;
+}
+
+.payment-card-number {
+    font-size: 1.35rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.payment-card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.payment-card-label {
+    font-size: 0.72rem;
+    opacity: 0.85;
+    letter-spacing: 1px;
+}
+
+.payment-card-exp-value {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.payment-card-brand {
+    min-width: 110px;
+    text-align: end;
+    font-weight: 900;
+    letter-spacing: 1px;
+    opacity: 0.95;
+}
+
+html[dir="rtl"] .payment-card-brand {
+    text-align: start;
+}
+
+.payment-card-holder {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0.95;
+}
+
+.payment-card-strip {
+    height: 46px;
+    background: rgba(0, 0, 0, 0.6);
+    margin: 10px -18px 0;
+}
+
+.payment-card-cvv-row {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+}
+
+html[dir="rtl"] .payment-card-cvv-row {
+    justify-content: flex-start;
+}
+
+.payment-card-cvv-box {
+    width: 70%;
+    max-width: 260px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.payment-card-cvv {
+    color: #1f2327;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 575.98px) {
+    .payment-card-preview {
+        height: 200px;
+    }
+
+    .payment-card-number {
+        font-size: 1.15rem;
+    }
+}
+
+/* --- 7. Footer Styles --- */
+.custom-footer {
+    background-color: var(--color-section-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.social-icon-circle {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background-color: var(--color-primary);
+    color: var(--color-light-bg);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    margin: 0 8px;
+    transition: background-color 0.3s, transform 0.3s;
+    text-decoration: none;
+}
+
+.social-icon-circle:hover {
+    background-color: var(--color-secondary);
+    transform: scale(1.2);
+}
+
+
+/* --- 8. Animations & Effects --- */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ========================================================= 
+   9. Media Queries 
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+    .dancing-font {
+        font-size: 2rem !important;
+    }
+
+    .hero-slider-img {
+        height: 300px;
+    }
+
+    .offer-img {
+        height: 250px;
+    }
+
+    .product-card .card-body {
+        padding-bottom: 70px;
+    }
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noura Sweet - تصميم كيك مخصص</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Tajawal:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .custom-cake-preview {
+            position: sticky;
+            top: 100px;
+            background: var(--color-card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .preview-img-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background-color: var(--color-section-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .preview-details {
+            text-align: right;
+            margin-top: 1rem;
+        }
+
+        .form-label {
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 12px;
+            padding: 12px;
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(197, 216, 164, 0.3);
+            border-color: var(--color-primary);
+        }
+
+        .total-price-box {
+            background-color: var(--color-hero-bg);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px dashed var(--color-primary);
+        }
+    </style>
+</head>
+
+<body class="light-mode">
+
+    <!-- Header injected by ../js/components.js -->
+
+    <main class="container my-5 py-5 fade-in-section is-visible">
+        <div class="text-center mb-5">
+            <h1 class="dancing-font mb-3" style="font-size: 3rem !important;">صمم كيكة أحلامك</h1>
+            <p class="lead text-muted">اختر النكهة، الحجم، والتصميم الذي يعجبك، ودعنا نصنعه لك بحب.</p>
+        </div>
+
+        <div class="row g-5">
+            <!-- Form Section -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0"
+                    style="border-radius: 20px; background-color: var(--color-card-bg);">
+                    <div class="card-body p-4 p-md-5">
+                        <form id="customCakeForm">
+                            <!-- Cake Type -->
+                            <div class="mb-4">
+                                <label for="cakeType" class="form-label">نوع الكيك</label>
+                                <select class="form-select" id="cakeType" required onchange="updateCustomCake()">
+                                    <option value="vanilla" data-price="50" selected>كيك فانيليا كلاسيك (50 D.L)
+                                    </option>
+                                    <option value="chocolate" data-price="60">كيك شوكولاتة غني (60 D.L)</option>
+                                    <option value="redvelvet" data-price="70">ريد فيلفت فاخر (70 D.L)</option>
+                                    <option value="fruit" data-price="65">كيكة الفواكه (65 D.L)</option>
+                                </select>
+                            </div>
+
+                            <!-- Size -->
+                            <div class="mb-4">
+                                <label for="cakeSize" class="form-label">حجم الكيك</label>
+                                <select class="form-select" id="cakeSize" required onchange="updateCustomCake()">
+                                    <option value="small" data-factor="1" selected>صغير (6-8 أشخاص)</option>
+                                    <option value="medium" data-factor="1.5">وسط (10-12 شخص) (+50%)</option>
+                                    <option value="large" data-factor="2">كبير (15-20 شخص) (+100%)</option>
+                                </select>
+                            </div>
+
+                            <!-- Filling -->
+                            <div class="mb-4">
+                                <label for="cakeFilling" class="form-label">نكهة الحشوة</label>
+                                <select class="form-select" id="cakeFilling" required onchange="updateCustomCake()">
+                                    <option value="vanilla_cream" data-price="0">كريمة فانيليا (مجاني)</option>
+                                    <option value="chocolate_ganache" data-price="10">جاناج شوكولاتة (+10 D.L)</option>
+                                    <option value="cream_cheese" data-price="15">كريمة تشيز (+15 D.L)</option>
+                                    <option value="fruit_jam" data-price="10">مربى الفواكه (+10 D.L)</option>
+                                </select>
+                            </div>
+
+                            <!-- Cake Message -->
+                            <div class="mb-4">
+                                <label for="cakeMessage" class="form-label">كتابة على الكيك</label>
+                                <input type="text" class="form-control" id="cakeMessage"
+                                    placeholder="مثلاً: عيد ميلاد سعيد يا نورة" maxlength="30"
+                                    oninput="updateCustomCake()">
+                                <div class="form-text">أقصى حد 30 حرف. (+5 D.L)</div>
+                            </div>
+
+                            <!-- Special Notes -->
+                            <div class="mb-4">
+                                <label for="cakeNotes" class="form-label">ملاحظات إضافية</label>
+                                <textarea class="form-control" id="cakeNotes" rows="3"
+                                    placeholder="أي تفاصيل أخرى تود إضافتها..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="col-lg-5">
+                <div class="custom-cake-preview">
+                    <h4 class="mb-4 fw-bold" style="color: var(--color-primary);">معاينة الطلب</h4>
+
+                    <div class="preview-img-container shadow-inner">
+                        <img src="images/cake_img/photo_2025-12-17_03-34-01.jpg" id="cakePreviewImage"
+                            class="preview-img" alt="Custom Cake Preview">
+                    </div>
+
+                    <div class="preview-details">
+                        <h5 class="fw-bold" id="previewTitle">كيك فانيليا كلاسيك</h5>
+                        <p class="text-muted mb-1" id="previewSize">الحجم: صغير</p>
+                        <p class="text-muted mb-1" id="previewFilling">الحشوة: كريمة فانيليا</p>
+                        <p class="text-muted fst-italic" id="previewMessage"
+                            style="color: var(--color-secondary) !important;">""</p>
+                    </div>
+
+                    <audio id="backgroundMusic" loop>
+                        <source
+                            src="../audio/FREE%20Acoustic%20Joji%20x%20Ukulele%20Dominic%20Fike%20Type%20Beat%20_%20_Friday_%20kid%20laroi%20pop%20guitar.mp3"
+                            type="audio/mpeg">
+                    </audio>
+                    <div class="total-price-box">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fs-5 fw-bold">السعر التقديري:</span>
+                            <span class="fs-3 fw-bold" style="color: var(--color-primary);" id="totalCakePrice">50.00
+                                D.L</span>
+                        </div>
+                    </div>
+
+                    <button class="btn custom-btn-primary w-100 btn-lg mt-4 shadow-sm" onclick="addCustomCakeToCart()">
+                        <i class='bx bx-check-circle me-2'></i> إضافة للطلب
+                    </button>
+                    <p class="text-muted small mt-2">السعر نهائي، سيتم إضافته للسلة مباشرة.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer injected -->
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header" style="background-color: var(--color-hero-bg);">
+                <strong class="me-auto">إشعار</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" style="background-color: var(--color-light-bg);"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/custom-cake.js"></script>
+    <script src="../js/recipes.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Inline script for initial load if main.js functions aren't ready yet, 
+        // but ideally logic will be in main.js. 
+        // This confirms the page works visually immediately.
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof updateCustomCake === 'function') {
+                updateCustomCake();
+            }
+        });
+    </script>
+</body>
+
+</html>

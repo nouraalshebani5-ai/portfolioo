@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شكراً لك - Noura Sweet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Tajawal:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .thankyou-box {
+            background-color: var(--color-hero-bg);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="light-mode">
+
+    <!-- Header injected by ../js/components.js -->
+
+    <!-- Offcanvas injected by ../js/components.js -->
+
+    <main class="main-content container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="thankyou-box text-center p-5 mt-5">
+                    <i class="bx bx-check-circle display-1 mb-4" style="color: var(--color-primary);"></i>
+                    <h1 class="fw-bold mb-3" style="color: var(--color-primary);" data-i18n="thank_you_title">شكراً
+                        لطلبك!</h1>
+                    <p class="lead mb-4" data-i18n="thank_you_subtitle">تم تأكيد طلبك بنجاح. سنقوم بمعالجته قريباً.</p>
+
+                    <div id="orderDetails" class="text-start mb-4 p-3 border rounded">
+                    </div>
+
+                    <a href="product.html" class="btn custom-btn-primary btn-lg mt-3 me-2" data-i18n="shop_more">تسوق
+                        المزيد</a>
+                    <a href="../index.html" class="btn custom-btn-secondary btn-lg mt-3" data-i18n="back_home">العودة
+                        للرئيسية</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <audio id="backgroundMusic" loop>
+        <source
+            src="../audio/FREE%20Acoustic%20Joji%20x%20Ukulele%20Dominic%20Fike%20Type%20Beat%20_%20_Friday_%20kid%20laroi%20pop%20guitar.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/custom-cake.js"></script>
+    <script src="../js/recipes.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // --------------------------------- منطق صفحة الشكر ---------------------------------
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+            const orderDetailsDiv = document.getElementById('orderDetails');
+
+            if (lastOrder && orderDetailsDiv) {
+                orderDetailsDiv.innerHTML = `
+                    <p><strong>رقم الطلب:</strong> <span class="fw-bold" style="color: var(--color-secondary);">${lastOrder.orderId}</span></p>
+                    <p><strong>إجمالي الطلب:</strong> ${lastOrder.total.toFixed(2)} د.ل.</p>
+                    <p><strong>اسم العميل:</strong> ${lastOrder.customer.firstName} ${lastOrder.customer.lastName}</p>
+                    <p><strong>عنوان التوصيل:</strong> ${lastOrder.customer.address}</p>
+                    <p><strong>طريقة الدفع:</strong> ${lastOrder.customer.paymentMethod === 'cash' ? 'الدفع عند الاستلام' : 'غير محدد'}</p>
+                    <p class="text-muted small">سيتم التواصل معك على ${lastOrder.customer.phone} لتأكيد الطلب.</p>
+                `;
+                // يمكن مسح الطلب المؤقت بعد عرضه
+                // localStorage.removeItem('lastOrder');
+            } else {
+                orderDetailsDiv.innerHTML = '<p class="text-center text-danger">لم يتم العثور على تفاصيل الطلب.</p>';
+            }
+        });
+    </script>
+</body>
+
+</html>
